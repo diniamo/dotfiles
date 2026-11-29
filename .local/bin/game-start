@@ -1,0 +1,14 @@
+#!/bin/sh
+
+cat << EOF > "$XDG_RUNTIME_DIR/"game.toml
+[[window_rule]]
+match.is_fullscreen = true
+vrr = "always"
+tearing = true
+confine_pointer = true
+EOF
+
+noctalia msg plugin noctalia/screen_recorder:service all replay-start
+noctalia msg notification-dnd-set on
+
+bluetoothctl --timeout 5 power on
