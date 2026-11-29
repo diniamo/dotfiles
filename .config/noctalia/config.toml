@@ -1,0 +1,92 @@
+[plugins]
+enabled = [
+	"noctalia/screen_recorder",
+	"oldirtty/color_picker",
+]
+auto_update = "none"
+
+[plugin_settings."noctalia/screen_recorder"]
+directory = "~/videos"
+replay_enabled = true
+replay_duration = 300 # 5 minutes
+
+[theme]
+source = "builtin"
+builtin = "Gruvbox"
+
+[theme.templates]
+builtin_ids = ["umbriel", "luciole", "kcolorscheme", "gtk3", "gtk4"]
+
+[shell]
+polkit_agent = true
+clipboard_confirm_clear_history = false
+
+[shell.greeter_sync]
+auto_sync = true
+
+[shell.screenshot]
+save_to_file = false
+
+[shell.window_switcher]
+# style = "grid"
+mru = true
+show_count = false
+current_workspace_only = true
+
+[bar.default]
+shadow = false
+radius = 0
+margin_ends = 0
+
+start = ["control-center", "session", "launcher", "workspaces"]
+center = ["clock"]
+end = ["tray", "battery", "brightness", "volume", "picker", "recorder", "clipboard", "bluetooth", "network", "notifications"]
+
+[widget.network]
+show_label = false
+
+[widget.picker]
+type = "oldirtty/color_picker:widget"
+
+[widget.recorder]
+type = "noctalia/screen_recorder:recorder"
+
+[dock]
+enabled = true
+show_instance_count = false
+show_dots = true
+smart_auto_hide = true
+auto_hide_reveal_delay_ms = 0
+reserve_space = false
+pinned = ["helium", "dev.noctalia.luciole", "foot"]
+
+[location]
+auto_locate = false
+address = "Budapest"
+
+custom_schedule = true
+sunrise = "06:00"
+sunset = "19:00"
+
+[nightlight]
+enabled = true
+temperature_day = 6500
+temperature_night = 2600
+
+[bluetooth]
+connection_notifications = true
+
+[lockscreen]
+dnd = true
+transition = ["fade"]
+transition_duration = 250
+
+[idle.behavior.lock]
+enabled = true
+action = "lock"
+timeout = 300 # 5 minutes
+
+[idle.behavior.suspend]
+enabled = true
+action = "suspend"
+timeout = 600 # 10 minutes

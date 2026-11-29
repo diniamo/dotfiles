@@ -1,0 +1,194 @@
+# https://docs.noctalia.dev/umbriel/configuration/?section=include#include
+[include.optional]
+files = [
+	"device.toml",
+	"noctalia.toml",
+]
+
+# https://docs.noctalia.dev/umbriel/configuration/?section=general#general
+[general]
+autostart = ["noctalia"]
+xwayland_native_resolution = true
+show_cheatsheet = false
+focus_on_activate = true
+honor_restored_maximize = true
+
+# https://docs.noctalia.dev/umbriel/configuration/?section=environment#environment
+[environment]
+SDL_VIDEODRIVER = "wayland,x11,windows"
+QT_QPA_PLATFORMTHEME = "qt6ct"
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+PROTON_ENABLE_WAYLAND = "1"
+
+# https://docs.noctalia.dev/umbriel/appearance
+[appearance]
+border_width = 1
+corner_radius = 0
+
+[colors.border]
+focused = "#7c6f64"
+
+# https://docs.noctalia.dev/umbriel/appearance/?section=blur#blur
+[appearance.blur]
+enabled = false
+
+# https://docs.noctalia.dev/umbriel/appearance/?section=shadow#shadow
+[appearance.shadow]
+enabled = false
+
+# https://docs.noctalia.dev/umbriel/title-bars
+[appearance.title_bar]
+font = "sans 11"
+button_glyph = "never"
+button_corner_radius = 99
+
+# https://docs.noctalia.dev/umbriel/input/?section=clipboard#clipboard
+[input]
+middle_click_paste = false
+
+[input.cursor]
+theme = "Bibata-Modern-Classic"
+
+# https://docs.noctalia.dev/umbriel/input/?section=mouse#mouse
+[input.mouse]
+accel_profile = "flat"
+
+# https://docs.noctalia.dev/umbriel/input/?section=keyboard#keyboard
+[input.keyboard]
+layout = "hu"
+options = "caps:swapescape"
+
+# https://docs.noctalia.dev/umbriel/scratchpads/
+[[scratchpad]]
+name = "main"
+hide_when_empty = true
+
+[[scratchpad]]
+name = "hidden"
+
+# https://docs.noctalia.dev/umbriel/keybinds
+[keybinds]
+"Mod" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Return" = "spawn foot"
+"Mod+Q" = "window-close"
+
+"Mod+O" = "spawn ~/.local/bin/cycle-audio-output"
+"Mod+Escape" = { action = "spawn noctalia msg panel-open session", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-open clipboard", repeat = false }
+"Mod+Tab" = { action = "spawn noctalia msg panel-open launcher /win", repeat = false }
+"Mod+E" = { action = "spawn noctalia msg panel-open launcher /emo", repeat = false }
+"Mod+I" = { action = "spawn noctalia msg caffeine-toggle", repeat = false }
+"Mod+Z" = { action = "spawn noctalia msg nightlight-force-toggle", repeat = false }
+"Mod+C" = { action = "spawn noctalia msg plugin oldirtty/color_picker:service all pick", repeat = false }
+
+"Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
+
+"XF86Explorer" = "spawn luciole"
+"XF86HomePage" = "spawn helium-browser"
+"XF86Calculator" = "spawn qalculate-qt"
+"XF86Tools" = "spawn spotify"
+
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+"Alt+Tab" = "spawn noctalia msg window-switcher hold"
+"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
+"Mod+N" = "window-focus-next"
+"Mod+P" = "window-focus-previous"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+Shift+H" = "window-move-left"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+L" = "window-move-right"
+"Mod+Shift+P" = "window-swap-previous"
+"Mod+Shift+N" = "window-swap-next"
+
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+A" = { action = "window-toggle-pinned", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+S" = { action = "workspace-set-layout toggle master stacking", repeat = false }
+"Mod+Comma" = "window-modify-primary-extent -0.02"
+"Mod+Period" = "window-modify-primary-extent +0.02"
+
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+
+"Mod+Space" = { action = "scratchpad-toggle main", repeat = false }
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad main", repeat = false }
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad main", repeat = false }
+
+# https://docs.noctalia.dev/umbriel/layout
+[layout]
+mode = "stacking"
+client_maximize = "edges"
+gap = 0
+
+# https://docs.noctalia.dev/umbriel/window-rules/
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+[[window_rule]]
+match.app_id = "^steam_app_.*$"
+confine_pointer = true
+
+[[window_rule]]
+match.layout = "stacking"
+title_bar = "on"
+corner_radius = 10
+
+[[window_rule]]
+match.is_floating = true
+title_bar = "on"
+corner_radius = 10
+
+[[window_rule]]
+match.title = "^\\S+ is sharing (?:your screen|a window)\\.$"
+default_scratchpad = "hidden"
+
+# https://docs.noctalia.dev/umbriel/layer-rules/
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.5
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+[animation.dialogs]
+dim = 0.3

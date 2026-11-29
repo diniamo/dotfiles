@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euo pipefail
+
+wpctl set-default "$(wpctl status | awk '
+	!audio && /^Audio$/ { audio = 1; next }
+	audio && /Sinks:/ { sinks = 1; next }
+	sinks && /^ │\s+$/ { exit }
+	sinks && !/MUTED/ {
+		if ($2 == "*") {
+			id = $3
+			new_index = count + 1
+		} else {
+			id = $2
+		}
+
+		ids[count++] = substr(id, 1, length(id) - 1)
+	}
+	END { print ids[new_index == count ? 0 : new_index] }
+')"
