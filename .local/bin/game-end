@@ -1,0 +1,8 @@
+#!/bin/sh
+
+rm "$XDG_RUNTIME_DIR"/game.toml
+
+noctalia msg notification-dnd-set off
+noctalia msg plugin noctalia/screen_recorder:service all replay-stop
+
+bluetoothctl --timeout 5 power off

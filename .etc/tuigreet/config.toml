@@ -1,0 +1,9 @@
+[display]
+show_time = true
+
+[remember]
+username = true
+session = true
+
+[secret]
+mode = "characters"

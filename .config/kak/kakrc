@@ -205,7 +205,7 @@ define-command smart-make -docstring 'make and set jumplist' %{
 	write-all
 	evaluate-commands -try-client %opt{toolsclient} %{
 		fifo -scroll -name *make* -script %{
-			pid_directory="/run/user/$(id -u)/kakoune-make"
+			pid_directory="$XDG_RUNTIME_DIR/kakoune-make"
 			mkdir -p "$pid_directory"
 
 			pid_file="$pid_directory/$kak_session"
