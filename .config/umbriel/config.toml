@@ -74,7 +74,7 @@ all_outputs = false
 
 # https://docs.noctalia.dev/umbriel/keybinds
 [keybinds]
-"Mod" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Return" = "spawn foot"
 "Mod+Q" = "window-close"
 
@@ -92,7 +92,7 @@ all_outputs = false
 "Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
 "Ctrl+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
-"Shift+Print" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
+"Mod+Print" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
 
 "XF86Explorer" = "spawn luciole"
 "XF86HomePage" = "spawn helium-browser"
@@ -111,37 +111,37 @@ all_outputs = false
 "Mod+Tab" = "overview-toggle spread"
 "Alt+Tab" = "spawn noctalia msg window-switcher hold workspace"
 "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold workspace reverse"
-"Mod+N" = "window-focus-next"
-"Mod+P" = "window-focus-previous"
-"Mod+H" = "window-focus-left"
-"Mod+J" = "window-focus-down"
-"Mod+K" = "window-focus-up"
-"Mod+L" = "window-focus-right"
-"Mod+Shift+H" = "window-move-left"
-"Mod+Shift+J" = "window-move-down"
-"Mod+Shift+K" = "window-move-up"
-"Mod+Shift+L" = "window-move-right"
-"Mod+Shift+P" = "window-swap-previous"
-"Mod+Shift+N" = "window-swap-next"
+"Mod+Prior" = "window-focus-previous"
+"Mod+Next" = "window-focus-next"
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+Ctrl+Prior" = "window-swap-previous"
+"Mod+Ctrl+Next" = "window-swap-next"
+"Mod+Ctrl+Left" = "window-move-left"
+"Mod+Ctrl+Down" = "window-move-down"
+"Mod+Ctrl+Up" = "window-move-up"
+"Mod+Ctrl+Right" = "window-move-right"
 
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+A" = { action = "window-toggle-pinned", repeat = false }
 "Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+S" = { action = "workspace-set-layout toggle master stacking", repeat = false }
-"Mod+Comma" = "window-modify-primary-extent -0.02"
-"Mod+Period" = "window-modify-primary-extent +0.02"
+"Mod+Home" = "window-modify-primary-extent -0.02"
+"Mod+End" = "window-modify-primary-extent +0.02"
 
 "Mod+1" = "workspace-switch --index 1"
 "Mod+2" = "workspace-switch --index 2"
 "Mod+3" = "workspace-switch --index 3"
 "Mod+4" = "workspace-switch --index 4"
 "Mod+5" = "workspace-switch --index 5"
-"Mod+Shift+1" = "window-move-to-workspace --index 1"
-"Mod+Shift+2" = "window-move-to-workspace --index 2"
-"Mod+Shift+3" = "window-move-to-workspace --index 3"
-"Mod+Shift+4" = "window-move-to-workspace --index 4"
-"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Ctrl+1" = "window-move-to-workspace --index 1"
+"Mod+Ctrl+2" = "window-move-to-workspace --index 2"
+"Mod+Ctrl+3" = "window-move-to-workspace --index 3"
+"Mod+Ctrl+4" = "window-move-to-workspace --index 4"
+"Mod+Ctrl+5" = "window-move-to-workspace --index 5"
 
 "Mod+Space" = { action = "scratchpad-toggle main", repeat = false }
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad main", repeat = false }
