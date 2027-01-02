@@ -52,6 +52,7 @@ packages=(
 	gnome-keyring
 	bluez
 	bluez-utils
+	tailscale
 
 	noctalia
 	hyprpicker
@@ -119,6 +120,7 @@ run paru -S --needed --noconfirm "${packages[@]}"
 run sudo cp --recursive --remove-destination --verbose ~/.etc/. /etc
 run sudo systemctl enable greetd.service
 run sudo systemctl enable bluetooth.service
+run sudo systemctl enable tailscaled.service
 [[ "$SHELL" != /usr/bin/fish ]] && run sudo chsh -s /usr/bin/fish "$USER"
 
 run gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3'
