@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+run() {
+	echo "$ $*" >&2
+	"$@"
+}
+
+run rate-mirrors --entry-country HU arch | sudo awk '
+	/^# / { sub(/^# /, ""); print; next }
+	{ print > "/etc/pacman.d/mirrorlist" }
+'
+
+run paru -Syu --devel

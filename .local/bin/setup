@@ -1,6 +1,11 @@
 #!/bin/bash
 set -euo pipefail
 
+run() {
+	echo "$ $*" >&2
+	"$@"
+}
+
 fail() {
 	echo "$@" 1>&2
 	exit 1
@@ -10,36 +15,30 @@ is_installed() {
 	pacman -Q "$@" &>/dev/null
 }
 
-sudo pacman -S --needed --noconfirm rate-mirrors
-rate-mirrors --entry-country HU arch | sudo awk '
-	/^# / { sub(/^# /, ""); print; next }
-	{ print > "/etc/pacman.d/mirrorlist" }
-'
-
-sudo pacman -Syu --noconfirm
+run sudo pacman -Syu --noconfirm
 
 # SECTION: bootstrap
 if [[ ! -e ~/.ssh/id_ed25519 ]]; then
-	sudo pacman -S --needed --noconfirm openssh
-	ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -P ''
+	run sudo pacman -S --needed --noconfirm openssh
+	run ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -P ''
 
 	echo 'Add ~/.ssh/id_ed25519.pub to GitHub ssh keys...'
 	exit
 fi
 
 if [[ ! -e ~/.dotfiles ]]; then
-	git clone --bare git@github.com:diniamo/dotfiles.git ~/.dotfiles
-	git --git-dir ~/.dotfiles --work-tree ~ config status.showUntrackedFiles no
-	git --git-dir ~/.dotfiles --work-tree ~ config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
-	git --git-dir ~/.dotfiles --work-tree ~ checkout --force
+	run git clone --bare git@github.com:diniamo/dotfiles.git ~/.dotfiles
+	run git --git-dir ~/.dotfiles --work-tree ~ config status.showUntrackedFiles no
+	run git --git-dir ~/.dotfiles --work-tree ~ config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
+	run git --git-dir ~/.dotfiles --work-tree ~ checkout --force
 fi
 
 if ! is_installed paru; then
-	sudo pacman -S --needed --noconfirm git base-devel
+	run sudo pacman -S --needed --noconfirm git base-devel
 
-	cd "$(mktemp -d)"
-	git clone https://aur.archlinux.org/paru.git .
-	makepkg -si
+	run cd "$(mktemp -d)"
+	run git clone https://aur.archlinux.org/paru.git .
+	run makepkg -si
 fi
 
 # SECTION: packages
@@ -112,20 +111,21 @@ packages=(
 	wget
 	sqlite
 	bc
+	rate-mirrors
 )
-paru -S --needed --noconfirm "${packages[@]}"
+run paru -S --needed --noconfirm "${packages[@]}"
 
 # SECTION: configuration
-sudo cp --recursive --remove-destination --verbose ~/.etc/. /etc
-sudo systemctl enable greetd.service
-sudo systemctl enable bluetooth.service
-[[ "$SHELL" != /usr/bin/fish ]] && sudo chsh -s /usr/bin/fish "$USER"
+run sudo cp --recursive --remove-destination --verbose ~/.etc/. /etc
+run sudo systemctl enable greetd.service
+run sudo systemctl enable bluetooth.service
+[[ "$SHELL" != /usr/bin/fish ]] && run sudo chsh -s /usr/bin/fish "$USER"
 
-gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3'
-gsettings set org.gnome.desktop.interface font-name 'Sans 11'
-gsettings set org.gnome.desktop.interface document-font-name 'Sans 11'
-gsettings set org.gnome.desktop.interface monospace-font-name 'Monospace 10'
+run gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3'
+run gsettings set org.gnome.desktop.interface font-name 'Sans 11'
+run gsettings set org.gnome.desktop.interface document-font-name 'Sans 11'
+run gsettings set org.gnome.desktop.interface monospace-font-name 'Monospace 10'
 
-noctalia msg plugins update all || true
+run noctalia msg plugins update all || true
 
 exit 0
